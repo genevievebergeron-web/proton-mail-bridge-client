@@ -114,13 +114,22 @@ export class SMTPService {
         "td",
         "span",
         "div",
+        "img",
+        "hr",
+        "font",
+        "center",
       ],
       allowedAttributes: {
-        a: ["href"],
-        "*": [],
+        a: ["href", "target", "style", "class"],
+        img: ["src", "alt", "width", "height", "style", "class"],
+        table: ["width", "cellpadding", "cellspacing", "border", "align", "style", "class", "bgcolor"],
+        td: ["width", "height", "valign", "align", "colspan", "rowspan", "style", "class", "bgcolor"],
+        th: ["width", "valign", "align", "colspan", "rowspan", "style", "class"],
+        "*": ["style", "class"],
       },
       allowedSchemes: ["http", "https", "mailto"],
       allowedSchemesAppliedToAttributes: ["href", "src"],
+      allowedSchemesByTag: { img: ["https"] },
     });
   }
 
